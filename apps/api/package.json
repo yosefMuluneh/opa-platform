@@ -6,9 +6,9 @@
     "seed": "tsx prisma/seed.ts"
   },
   "scripts": {
-    "dev": "nest start --watch",
-    "build": "nest build",
-    "start": "node dist/main.js",
+    "dev": "node init && nest start --watch",
+    "build": "node init && nest build",
+    "start": "node init && node dist/main.js",
     "typecheck": "tsc --noEmit --project tsconfig.spec.json",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
@@ -37,6 +37,7 @@
     "rxjs": "^7.8.2"
   },
   "devDependencies": {
+    "@jest/globals": "29.7.0",
     "@nestjs/cli": "^11.0.5",
     "@nestjs/schematics": "^11.0.5",
     "@nestjs/testing": "11.2.8",
