@@ -1,0 +1,16 @@
+-- AlterTable
+ALTER TABLE "MembershipApplication" ADD COLUMN     "addressLine1" TEXT,
+ADD COLUMN     "annualMembershipFeeCategory" TEXT,
+ADD COLUMN     "areaOfPractice" TEXT,
+ADD COLUMN     "city" TEXT,
+ADD COLUMN     "country" TEXT,
+ADD COLUMN     "dateOfBirth" TIMESTAMP(3),
+ADD COLUMN     "employmentStatus" TEXT,
+ADD COLUMN     "maritalStatus" TEXT,
+ADD COLUMN     "postalCode" TEXT,
+ADD COLUMN     "professionalCategory" TEXT,
+ADD COLUMN     "professionalLevel" TEXT,
+ADD COLUMN     "region" TEXT,
+ADD COLUMN     "sex" TEXT,
+ADD COLUMN     "specialty" TEXT,
+ADD COLUMN     "title" TEXT;

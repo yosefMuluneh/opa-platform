@@ -216,27 +216,47 @@ model MembershipType {
 }
 
 model MembershipApplication {
-  id               String                   @id @default(cuid())
-  trackingRef      String                   @unique
+  id               String         @id @default(cuid())
+  trackingRef      String         @unique
   membershipTypeId String
-  membershipType   MembershipType           @relation(fields: [membershipTypeId], references: [id], onDelete: Restrict)
+  membershipType   MembershipType @relation(fields: [membershipTypeId], references: [id], onDelete: Restrict)
   firstName        String
   middleName       String?
   lastName         String
   email            String
   phone            String
-  professionalId   String?
-  institution      String?
-  status           ApplicationStatus        @default(SUBMITTED)
-  paymentStatus    ApplicationPaymentStatus @default(PENDING)
-  applicantNotes   String?
-  documents        ApplicationDocument[]
-  reviews          ApplicationReview[]
-  payments         MembershipPayment[]
-  member           Member?
-  submittedAt      DateTime                 @default(now())
-  createdAt        DateTime                 @default(now())
-  updatedAt        DateTime                 @updatedAt
+  // Original OPA membership form fields
+  title            String?
+  dateOfBirth      DateTime?
+  sex              String?
+  maritalStatus    String?
+
+  // Optional address
+  addressLine1 String?
+  city         String?
+  region       String?
+  postalCode   String?
+  country      String?
+
+  // Professional information
+  annualMembershipFeeCategory String?
+  professionalLevel           String?
+  areaOfPractice              String?
+  specialty                   String?
+  professionalCategory        String?
+  employmentStatus            String?
+  professionalId              String?
+  institution                 String?
+  status                      ApplicationStatus        @default(SUBMITTED)
+  paymentStatus               ApplicationPaymentStatus @default(PENDING)
+  applicantNotes              String?
+  documents                   ApplicationDocument[]
+  reviews                     ApplicationReview[]
+  payments                    MembershipPayment[]
+  member                      Member?
+  submittedAt                 DateTime                 @default(now())
+  createdAt                   DateTime                 @default(now())
+  updatedAt                   DateTime                 @updatedAt
 
   @@index([status, submittedAt])
   @@index([email])
